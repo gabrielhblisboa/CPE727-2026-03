@@ -1,2 +1,6 @@
 *\__pycache__
 \.vscode
+Data/
+results/
+.pytest_cache/
+*.egg-info/

@@ -1,0 +1,16 @@
+[project]
+name = "fastcalo_loader"
+version = "0.1.0"
+description = "Leitura dos anéis e shower shapes do FastCalo (ATLAS, Run 4) para a identificação de elétrons"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "numpy>=2.3",
+    "polars>=1.30",
+    "pyarrow>=20.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.4.1",
+]
