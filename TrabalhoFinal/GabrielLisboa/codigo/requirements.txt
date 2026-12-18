@@ -12,7 +12,3 @@ scikit-learn==1.9.1
 scipy==1.18.1
 torch==2.13.0
 pytest==9.1.1
-
--e ../../dataloaders/FastCaloLoader
--e ../../models/FastCaloModels
--e ../../modules/BinaryTraining

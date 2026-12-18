@@ -1,5 +1,3 @@
-# Build from the repository root:
-#   docker build -f src/experiments/FastCaloComparison/Dockerfile -t fastcalo-comparison .
 FROM python:3.13-slim
 
 RUN apt-get update \
@@ -8,9 +6,11 @@ RUN apt-get update \
     && locale-gen \
     && rm -rf /var/lib/apt/lists/*
 
-WORKDIR /workspace
-COPY src ./src
-WORKDIR /workspace/src/experiments/FastCaloComparison
+WORKDIR /app
+
+COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
+
+COPY . .
 
 CMD ["./run_all.sh"]

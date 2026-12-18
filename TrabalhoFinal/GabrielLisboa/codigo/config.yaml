@@ -1,6 +1,6 @@
-# Paths are relative to the repository root.
-data_path: Data/mu200
-results_dir: results/FastCaloComparison
+# Paths are relative to this folder.
+data_path: dados/mu200
+results_dir: resultados
 
 dataset:
   rings_col: trig_L2_calo_rings

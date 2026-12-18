@@ -12,7 +12,6 @@ from fastcalo_loader import ET, ETA, LABEL, N_RINGS, REGIONS, ROW_ID, DatasetCon
 from fastcalo_models import RINGS_ONLY, build_model
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 DEFAULT_CONFIG = os.path.join(HERE, "config.yaml")
 
 MODELS = ["mlp_rings", "mlp", "kan", "cnn1d", "ftt"]
@@ -26,7 +25,7 @@ def load_config(path: str = DEFAULT_CONFIG) -> Dict:
     with open(path) as handle:
         cfg = yaml.safe_load(handle)
     for key in ("data_path", "results_dir"):
-        cfg[key] = os.path.join(REPO, cfg[key])
+        cfg[key] = os.path.join(HERE, cfg[key])
     return cfg
 
 

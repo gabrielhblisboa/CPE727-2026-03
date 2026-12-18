@@ -1,7 +1,7 @@
 """
 Tables and figures of the paper from the evaluated models.
 
-    python analysis.py                      writes to TrabalhoFinal/artigo/{figuras,tabelas}
+    python analysis.py                      writes to resultados/{figuras,tabelas}
     python analysis.py --out /tmp/figs --width 4.8
 
 Figures of merit are mean +- std over the 5 folds, each fold with its best initialisation and
@@ -27,7 +27,7 @@ import pandas as pd
 from scipy.stats import binomtest, wilcoxon
 from sklearn.metrics import roc_curve
 
-from common import MODELS, REPO, load_config, load_inputs
+from common import MODELS, load_config, load_inputs
 
 try:
     locale.setlocale(locale.LC_NUMERIC, "pt_BR.UTF-8")
@@ -416,7 +416,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--config", default=None)
     parser.add_argument("--data-path", default=None)
-    parser.add_argument("--out", default=os.path.join(REPO, "TrabalhoFinal", "artigo"))
+    parser.add_argument("--out", default=None, help="defaults to results_dir")
     parser.add_argument("--width", type=float, default=7.16, help="figure width in inches")
     parser.add_argument("--height-scale", type=float, default=1.0)
     parser.add_argument("--skip-rings", action="store_true", help="skip the ring profile (reads the dataset)")
@@ -425,7 +425,7 @@ def main() -> None:
     cfg = load_config(args.config) if args.config else load_config()
     if args.data_path:
         cfg["data_path"] = args.data_path
-    analysis = Analysis(cfg, args.out, args.width, args.height_scale)
+    analysis = Analysis(cfg, args.out or cfg["results_dir"], args.width, args.height_scale)
     analysis.table_counts()
     analysis.table_merit()
     analysis.table_auc_cost()
